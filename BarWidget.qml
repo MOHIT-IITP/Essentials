@@ -8,8 +8,8 @@ BarWidget {
   moduleName: "io.github.mohiitp.essentials"
   readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
   readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   function injectPanel() {
     var target = panelLoader.item
@@ -40,7 +40,8 @@ BarWidget {
     bar: root.bar
     text: ""
     tooltipText: "Essentials"
-    opticalSize: Style.space(22)
+    slotSize: Math.max(Style.bar.iconSlot, Style.space(28))
+    opticalSize: Style.space(26)
     iconComponent: Component {
       Item {
         Image {

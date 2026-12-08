@@ -4,6 +4,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -25,8 +26,8 @@ Panel {
   readonly property string stateDirectory: Quickshell.env("HOME") + "/.local/state/omarchy"
   readonly property string statePath: stateDirectory + "/io.github.mohiitp.essentials.json"
   readonly property string legacyStatePath: stateDirectory + "/information-holder.json"
-  readonly property color contentForeground: Color.popups.text
-  readonly property color accentColor: Color.accent
+  readonly property color contentForeground: Commons.Color.popups.text
+  readonly property color accentColor: Commons.Color.accent
   readonly property color mutedForeground: Qt.rgba(contentForeground.r, contentForeground.g, contentForeground.b, 0.55)
   readonly property color hoverFill: Style.hoverFillFor(contentForeground, accentColor)
   readonly property string contentFontFamily: bar && bar.fontFamily ? bar.fontFamily : Style.font.family
@@ -169,8 +170,8 @@ Panel {
           width: parent.width
           spacing: Style.space(7)
           Item {
-            width: Style.space(18)
-            height: Style.space(18)
+            width: Style.space(24)
+            height: Style.space(24)
             anchors.verticalCenter: parent.verticalCenter
             Image {
               id: panelHeaderIcon
@@ -409,7 +410,7 @@ Panel {
                         iconText: "󰆴"
                         tooltipText: "Delete"
                         foreground: root.mutedForeground
-                        hoverColor: Color.urgent
+                        hoverColor: Commons.Color.urgent
                         fontFamily: root.contentFontFamily
                         onClicked: root.deleteEntry(entryRow.index)
                       }
@@ -427,7 +428,7 @@ Panel {
             ? root.statusText
             : (root.editing ? "Enter saves  ·  Esc cancels" : "Click to copy  ·  + add  ·  Esc close")
           color: root.statusIsError
-            ? Color.urgent
+            ? Commons.Color.urgent
             : (root.statusText !== "" ? root.accentColor : root.mutedForeground)
           font.family: root.contentFontFamily
           font.pixelSize: Style.font.caption
