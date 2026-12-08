@@ -43,24 +43,26 @@ BarWidget {
     opticalSize: Style.space(22)
     iconComponent: Component {
       Item {
-        anchors.fill: parent
         Image {
           id: svgIcon
-          anchors.centerIn: parent
-          width: parent.width
-          height: parent.height
+          anchors.fill: parent
           source: Qt.resolvedUrl("icon.svg")
-          sourceSize.width: width * 2
-          sourceSize.height: height * 2
+          sourceSize.width: Math.round(width * 2)
+          sourceSize.height: Math.round(height * 2)
           fillMode: Image.PreserveAspectFit
           visible: false
           layer.enabled: true
         }
-        MultiEffect {
-          source: svgIcon
+        Rectangle {
           anchors.fill: svgIcon
-          colorization: 1.0
-          colorizationColor: root.bar ? root.bar.barForeground : "#ffffff"
+          color: button.foreground
+          layer.enabled: true
+          layer.effect: MultiEffect {
+            maskEnabled: true
+            maskSource: svgIcon
+            maskThresholdMin: 0.5
+            maskSpreadAtMin: 1.0
+          }
         }
       }
     }
